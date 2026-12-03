@@ -1,0 +1,164 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1e1b3a;
+  color: #fff;
+  padding: 16px;
+}
+
+.game {
+  width: 100%;
+  max-width: 480px;
+  background: #2b2757;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #b8b4e6;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.score-box {
+  flex: 1;
+  background: #1e1b3a;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.label {
+  display: block;
+  font-size: 0.85rem;
+  color: #b8b4e6;
+}
+
+.score {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Arena */
+.arena {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.hand {
+  font-size: 4rem;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1e1b3a;
+  border-radius: 50%;
+}
+
+.hand.shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-14px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-14px); }
+}
+
+.vs {
+  font-weight: bold;
+  color: #b8b4e6;
+}
+
+/* Result */
+.result {
+  min-height: 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.result.win { color: #5ee08a; }
+.result.lose { color: #ff6b7a; }
+.result.draw { color: #ffd166; }
+
+/* Choice buttons */
+.choices {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.choice {
+  flex: 1;
+  font-size: 2rem;
+  padding: 14px 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #3c3780;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.choice span {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.choice:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: #8f88ff;
+}
+
+.choice:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reset {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #8f88ff;
+  color: #1e1b3a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: #a7a1ff;
+}
+
+@media (max-width: 400px) {
+  .hand { width: 80px; height: 80px; font-size: 3rem; }
+}
